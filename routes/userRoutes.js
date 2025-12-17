@@ -1,6 +1,6 @@
 import express from "express"
 import { signup, login, getAgentPerformance } from "../controllers/userController.js";
-import { createProperty, getTopProperties } from "../controllers/propertyController.js";
+import { createProperty, getTopProperties, addSlots } from "../controllers/propertyController.js";
 import { getAllProperties, editProperty, deleteProperty } from "../controllers/propertyController.js";
 import { createBooking, approveBooking, getAllBookings, getBookings } from "../controllers/bookingController.js";
 import {
@@ -32,6 +32,7 @@ router.post("/property/create", createProperty);
 router.get("/property/getAll", getAllProperties);
 router.put("/property/edit/:propertyId", editProperty);
 router.delete("/property/delete/:propertyId", deleteProperty);
+router.post("/property/addSlots/:propertyId", addSlots);
 
 // For Booking
 router.post("/bookings", createBooking);
